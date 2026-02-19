@@ -7,12 +7,22 @@ import { DatabaseModule } from './database/database.module';
 import { RedisModule } from './redis/redis.module';
 import { AdminModule } from './admin/admin.module';
 import { AuthModule } from './auth/auth.module';
+import { StorageModule } from './storage/storage.module';
+import { ClientsModule } from './clients/clients.module';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
 import { RolesGuard } from './auth/guards/roles.guard';
 import { PermissionsGuard } from './auth/guards/permissions.guard';
 
 @Module({
-  imports: [ConfigModule, DatabaseModule, RedisModule, AdminModule, AuthModule],
+  imports: [
+    ConfigModule,
+    DatabaseModule,
+    RedisModule,
+    AdminModule,
+    AuthModule,
+    StorageModule,
+    ClientsModule,
+  ],
   controllers: [AppController],
   providers: [
     AppService,

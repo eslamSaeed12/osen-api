@@ -1,0 +1,14 @@
+import { IsNotEmpty, IsString } from 'class-validator';
+
+export class CreateClientDto {
+  @IsString()
+  @IsNotEmpty()
+  client_ar_name: string;
+
+  @IsString()
+  @IsNotEmpty()
+  client_en_name: string;
+
+  @IsString()
+  client_logo_url: string;
+}
