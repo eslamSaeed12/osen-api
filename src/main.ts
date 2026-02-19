@@ -1,5 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
+import { ClassSerializerInterceptor } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ConfigService } from '@nestjs/config';
 
@@ -12,6 +14,9 @@ async function bootstrap() {
   
   // Enable CORS
   app.enableCors();
+  
+  // Serialize responses (excludes @Exclude() fields like password)
+  app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
   
   // Global validation pipe with class-validator and class-transformer
   app.useGlobalPipes(
