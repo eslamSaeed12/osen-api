@@ -9,6 +9,8 @@ import { AdminModule } from './admin/admin.module';
 import { AuthModule } from './auth/auth.module';
 import { StorageModule } from './storage/storage.module';
 import { ClientsModule } from './clients/clients.module';
+import { CategoryModule } from './category/category.module';
+import { ProductsModule } from './products/products.module';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
 import { RolesGuard } from './auth/guards/roles.guard';
 import { PermissionsGuard } from './auth/guards/permissions.guard';
@@ -22,6 +24,8 @@ import { PermissionsGuard } from './auth/guards/permissions.guard';
     AuthModule,
     StorageModule,
     ClientsModule,
+    CategoryModule,
+    ProductsModule,
   ],
   controllers: [AppController],
   providers: [
