@@ -11,6 +11,6 @@ export class ClientEntity extends BaseEntity {
     @Column()
     client_en_name:string;
 
-    @Column()
+    @Column({nullable: true})
     client_logo_url: string ;
 }

@@ -32,14 +32,14 @@ export class ClientsController {
   ) {}
 
   @Post()
-  @Roles(AdminRole.SUPER_ADMIN)
+  @Roles(AdminRole.SUPER_ADMIN,AdminRole.EDITOR)
   @Permissions(AdminPermission.MANAGE_CLIENTS)
   create(@Body() createClientDto: CreateClientDto) {
     return this.clientsService.create(createClientDto);
   }
 
   @Post(':id/logo')
-  @Roles(AdminRole.SUPER_ADMIN)
+  @Roles(AdminRole.SUPER_ADMIN,AdminRole.EDITOR)
   @Permissions(AdminPermission.MANAGE_CLIENTS)
   @UseInterceptors(FileInterceptor('logo', multerConfig))
   async uploadLogo(
@@ -58,21 +58,21 @@ export class ClientsController {
   }
 
   @Get()
-  @Roles(AdminRole.SUPER_ADMIN)
+  @Roles(AdminRole.SUPER_ADMIN,AdminRole.EDITOR)
   @Permissions(AdminPermission.MANAGE_CLIENTS)
   findAll(@Query() pagination: PaginationDto) {
     return this.clientsService.findAll(pagination);
   }
 
   @Get(':id')
-  @Roles(AdminRole.SUPER_ADMIN)
+  @Roles(AdminRole.SUPER_ADMIN,AdminRole.EDITOR)
   @Permissions(AdminPermission.MANAGE_CLIENTS)
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.clientsService.findOne(id);
   }
 
   @Patch(':id')
-  @Roles(AdminRole.SUPER_ADMIN)
+  @Roles(AdminRole.SUPER_ADMIN,AdminRole.EDITOR)
   @Permissions(AdminPermission.MANAGE_CLIENTS)
   update(
     @Param('id', ParseIntPipe) id: number,
@@ -82,7 +82,7 @@ export class ClientsController {
   }
 
   @Delete(':id')
-  @Roles(AdminRole.SUPER_ADMIN)
+  @Roles(AdminRole.SUPER_ADMIN,AdminRole.EDITOR)
   @Permissions(AdminPermission.MANAGE_CLIENTS)
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.clientsService.remove(id);

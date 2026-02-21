@@ -1,10 +1,7 @@
 import { memoryStorage } from 'multer';
 
 const allowedMimeTypes = [
-  'image/jpeg',
-  'image/png',
-  'image/webp',
-  'image/svg+xml',
+  'image/png'
 ];
 
 export const multerConfig = {

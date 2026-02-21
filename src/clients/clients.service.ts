@@ -20,7 +20,7 @@ export class ClientsService {
   ): Promise<ClientEntity> {
     const client = this.clientRepository.create({
       ...createClientDto,
-      client_logo_url: createClientDto.client_logo_url,
+      client_logo_url: createClientDto?.client_logo_url,
     });
     return this.clientRepository.save(client);
   }

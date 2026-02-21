@@ -20,8 +20,8 @@ export class StorageService {
       region: 'auto',
       endpoint: r2?.endpoint,
       credentials: {
-        accessKeyId: r2?.accessKeyId || '',
-        secretAccessKey: r2?.secretAccessKey || '',
+        accessKeyId: r2?.accessKeyId,
+        secretAccessKey: r2?.secretAccessKey,
       },
       forcePathStyle: true,
     });
@@ -72,8 +72,8 @@ export class StorageService {
 
     const ext = this.getExtension(file.mimetype);
     const key = prefix
-      ? `${folder}/${prefix}-${Date.now()}.${ext}`
-      : `${folder}/${Date.now()}.${ext}`;
+      ? `${folder}/${prefix}.${ext}`
+      : `${folder}.${ext}`;
 
     await this.s3Client.send(
       new PutObjectCommand({

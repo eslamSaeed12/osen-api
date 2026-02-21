@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsString } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
 export class CreateClientDto {
   @IsString()
@@ -10,5 +10,7 @@ export class CreateClientDto {
   client_en_name: string;
 
   @IsString()
-  client_logo_url: string;
+  @IsNotEmpty()
+  @IsOptional()
+  client_logo_url?: string;
 }

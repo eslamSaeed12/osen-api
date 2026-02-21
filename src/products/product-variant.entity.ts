@@ -5,10 +5,10 @@ import { ProductEntity } from "./product.entity";
 @Entity("product_variants")
 export class ProductVariantEntity extends BaseEntity {
     @Column({ nullable: true })
-    size?: string;
+    variantKey?: string;
 
     @Column({ nullable: true })
-    unit: string;
+    variantValue?: string;
     
     @Column({ nullable: true })
     variant_image_url?: string;
